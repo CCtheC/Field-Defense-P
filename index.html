@@ -92,6 +92,44 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="index.manifest.json">
+<script>var vp=document.querySelector('meta[name=viewport]');if(vp)vp.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');</script>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+<meta name='apple-mobile-web-app-title' content='Field Defense'>
+<meta name='theme-color' content='#6b9e47'>
+<style>
+#fd-rotate{display:none;position:fixed;inset:0;z-index:100;background:#243318;color:#fdf0cf;align-items:center;justify-content:center;text-align:center;font-family:Georgia,sans-serif;padding:24px}
+#fd-rotate strong{display:block;font-size:28px;margin-bottom:8px}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var el=document.createElement('div');
+el.id='fd-rotate';
+el.innerHTML='<div><strong>Rotate your phone</strong>Field Defense plays in landscape.</div>';
+document.body.appendChild(el);
+function fdPortrait(){
+var portrait=window.matchMedia('(orientation: portrait)').matches;
+var touch=(navigator.maxTouchPoints||0)>0;
+var narrow=Math.min(window.innerWidth,window.innerHeight)<=900;
+el.style.display=(portrait&&(touch||narrow))?'flex':'none';
+}
+fdPortrait();
+window.addEventListener('resize',fdPortrait);
+if('serviceWorker' in navigator){
+var had=!!navigator.serviceWorker.controller;
+if(had){
+navigator.serviceWorker.addEventListener('controllerchange',function(){
+if(window.__fdSwReloaded)return;
+window.__fdSwReloaded=true;
+location.reload();
+});
+}
+navigator.serviceWorker.register('./index.service.worker.js');
+}
+});
+</script>
 
 	</head>
 	<body>
@@ -111,7 +149,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23078380,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23150356,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
