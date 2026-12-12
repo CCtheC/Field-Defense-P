@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797029777|3375055|7265335cc3ff3327';
+const CACHE_VERSION = '1797092408|3476315|7265335cc3ff3327';
 /** @type {string} */
 const CACHE_PREFIX = 'Field Defense-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
